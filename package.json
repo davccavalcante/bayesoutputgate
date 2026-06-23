@@ -1,0 +1,142 @@
+{
+  "name": "@takk/bayesoutputgate",
+  "version": "1.0.0",
+  "description": "BayesOutputGate: calibrated quality scoring with the Bayes Factor for output validation. Feed the quality scores of an output across one or more dimensions and get a calibrated pass, fail, or escalate decision on the Jeffreys scale instead of an arbitrary threshold. A zero-runtime-dependency, TypeScript-first output-validation gate for Massive Intelligence (IM) infrastructure and non-human entities, with a principled Bayes Factor between a high-quality and a low-quality hypothesis, calibrated likelihoods that update online, multi-dimension scoring (factuality, fluency, safety, relevance), measured calibration (reliability, Brier, ECE), a tamper-evident audit trail, and a node-free core that runs in Node, edge runtimes, and the browser, with optional peers @takk/keymesh and @takk/modelchain.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "David C Cavalcante <davcavalcante@proton.me> (https://takk.ag)",
+  "homepage": "https://github.com/davccavalcante/bayesoutputgate",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davccavalcante/bayesoutputgate.git"
+  },
+  "bugs": {
+    "url": "https://github.com/davccavalcante/bayesoutputgate/issues"
+  },
+  "keywords": [
+    "bayes-factor",
+    "output-validation",
+    "quality-gate",
+    "calibration",
+    "llm-as-judge",
+    "hallucination-detection",
+    "guardrails",
+    "bayesian",
+    "eu-ai-act",
+    "compliance",
+    "mcp",
+    "edge",
+    "llm",
+    "nodejs",
+    "zero-dependency",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "pnpm@10.34.1",
+  "sideEffects": false,
+  "bin": {
+    "bayesoutputgate": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "SPEC.md",
+    "SECURITY.md"
+  ],
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./beta": {
+      "import": { "types": "./dist/beta/index.d.ts", "default": "./dist/beta/index.js" },
+      "require": { "types": "./dist/beta/index.d.cts", "default": "./dist/beta/index.cjs" }
+    },
+    "./hypothesis": {
+      "import": { "types": "./dist/hypothesis/index.d.ts", "default": "./dist/hypothesis/index.js" },
+      "require": { "types": "./dist/hypothesis/index.d.cts", "default": "./dist/hypothesis/index.cjs" }
+    },
+    "./likelihood": {
+      "import": { "types": "./dist/likelihood/index.d.ts", "default": "./dist/likelihood/index.js" },
+      "require": { "types": "./dist/likelihood/index.d.cts", "default": "./dist/likelihood/index.cjs" }
+    },
+    "./bayesfactor": {
+      "import": { "types": "./dist/bayesfactor/index.d.ts", "default": "./dist/bayesfactor/index.js" },
+      "require": { "types": "./dist/bayesfactor/index.d.cts", "default": "./dist/bayesfactor/index.cjs" }
+    },
+    "./dimensions": {
+      "import": { "types": "./dist/dimensions/index.d.ts", "default": "./dist/dimensions/index.js" },
+      "require": { "types": "./dist/dimensions/index.d.cts", "default": "./dist/dimensions/index.cjs" }
+    },
+    "./policy": {
+      "import": { "types": "./dist/policy/index.d.ts", "default": "./dist/policy/index.js" },
+      "require": { "types": "./dist/policy/index.d.cts", "default": "./dist/policy/index.cjs" }
+    },
+    "./calibration": {
+      "import": { "types": "./dist/calibration/index.d.ts", "default": "./dist/calibration/index.js" },
+      "require": { "types": "./dist/calibration/index.d.cts", "default": "./dist/calibration/index.cjs" }
+    },
+    "./gate": {
+      "import": { "types": "./dist/gate/index.d.ts", "default": "./dist/gate/index.js" },
+      "require": { "types": "./dist/gate/index.d.cts", "default": "./dist/gate/index.cjs" }
+    },
+    "./audit": {
+      "import": { "types": "./dist/audit/index.d.ts", "default": "./dist/audit/index.js" },
+      "require": { "types": "./dist/audit/index.d.cts", "default": "./dist/audit/index.cjs" }
+    },
+    "./adapter": {
+      "import": { "types": "./dist/adapter/index.d.ts", "default": "./dist/adapter/index.js" },
+      "require": { "types": "./dist/adapter/index.d.cts", "default": "./dist/adapter/index.cjs" }
+    },
+    "./node": {
+      "import": { "types": "./dist/node/index.d.ts", "default": "./dist/node/index.js" },
+      "require": { "types": "./dist/node/index.d.cts", "default": "./dist/node/index.cjs" }
+    },
+    "./edge": {
+      "import": { "types": "./dist/edge/index.d.ts", "default": "./dist/edge/index.js" },
+      "require": { "types": "./dist/edge/index.d.cts", "default": "./dist/edge/index.cjs" }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "smoke:dist": "node scripts/smoke-dist.mjs",
+    "publint": "publint",
+    "attw": "attw --pack . --profile node16",
+    "size": "size-limit",
+    "verify": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run smoke:dist && pnpm run publint",
+    "prepublishOnly": "pnpm run build"
+  },
+  "peerDependencies": {
+    "@takk/keymesh": ">=1.0.0",
+    "@takk/modelchain": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@takk/keymesh": { "optional": true },
+    "@takk/modelchain": { "optional": true }
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.4",
+    "@biomejs/biome": "^2.5.1",
+    "@size-limit/preset-small-lib": "^12.1.0",
+    "@types/node": "^25.0.0",
+    "publint": "^0.3.21",
+    "size-limit": "^12.1.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9",
+    "@vitest/coverage-v8": "^4.1.9"
+  }
+}

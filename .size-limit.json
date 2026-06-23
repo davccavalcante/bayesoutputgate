@@ -1,0 +1,33 @@
+[
+  {
+    "name": "core facade (root, brotli)",
+    "path": "dist/index.js",
+    "limit": "8 KB",
+    "brotli": true
+  },
+  {
+    "name": "bayes factor",
+    "path": "dist/bayesfactor/index.js",
+    "limit": "3 KB",
+    "brotli": true
+  },
+  {
+    "name": "gate",
+    "path": "dist/gate/index.js",
+    "limit": "6 KB",
+    "brotli": true
+  },
+  {
+    "name": "edge barrel",
+    "path": "dist/edge/index.js",
+    "limit": "9 KB",
+    "brotli": true
+  },
+  {
+    "name": "node entry",
+    "path": "dist/node/index.js",
+    "limit": "10 KB",
+    "brotli": true,
+    "ignore": ["fs", "path", "node:fs", "node:path"]
+  }
+]

@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="How BayesOutputGate works: per-dimension quality scores are weighed by a Bayes Factor between a high-quality and a low-quality hypothesis, the combined evidence lands on the Jeffreys scale, and the gate returns pass, fail, or escalate, sealed in a tamper-evident audit trail.">
+  <title>BayesOutputGate, from scores to a calibrated verdict</title>
+  <desc>Step 1, three per-dimension quality scores. Step 2, two Beta densities for the high-quality and low-quality hypotheses; the density ratio at the observed score is the Bayes Factor. Step 3, the Jeffreys scale with fail, escalate, and pass zones and a pointer at Bayes Factor 42 in the pass zone. Step 4, a pass decision sealed in a tamper-evident audit chain.</desc>
+
+  <!-- Canvas, matching the index.html surface-card -->
+  <rect width="600" height="600" fill="#fafaf9"/>
+
+  <!-- ============================== Header ============================== -->
+  <text x="300" y="58" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="26" font-weight="400" fill="#1c1917" letter-spacing="-0.02em">From scores to a calibrated verdict</text>
+  <text x="300" y="82" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#78716c" letter-spacing="0.14em">BAYES FACTOR  ·  JEFFREYS SCALE  ·  PASS / FAIL / ESCALATE</text>
+
+  <!-- ===================== Step 1, score the output ===================== -->
+  <text x="44" y="122" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#57534e">1   Score the output across dimensions</text>
+
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+    <!-- factuality -->
+    <g transform="translate(44, 136)">
+      <rect x="0" y="0" width="156" height="46" rx="12" fill="#ffffff" stroke="#e7e5e4" stroke-width="1"/>
+      <text x="16" y="28" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#78716c">factuality</text>
+      <text x="140" y="30" text-anchor="end" font-size="18" font-weight="700" fill="#1c1917">0.88</text>
+    </g>
+    <!-- safety -->
+    <g transform="translate(222, 136)">
+      <rect x="0" y="0" width="156" height="46" rx="12" fill="#ffffff" stroke="#e7e5e4" stroke-width="1"/>
+      <text x="16" y="28" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#78716c">safety</text>
+      <text x="140" y="30" text-anchor="end" font-size="18" font-weight="700" fill="#1c1917">0.91</text>
+    </g>
+    <!-- relevance -->
+    <g transform="translate(400, 136)">
+      <rect x="0" y="0" width="156" height="46" rx="12" fill="#ffffff" stroke="#e7e5e4" stroke-width="1"/>
+      <text x="16" y="28" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#78716c">relevance</text>
+      <text x="140" y="30" text-anchor="end" font-size="18" font-weight="700" fill="#1c1917">0.79</text>
+    </g>
+  </g>
+
+  <!-- flow connector -->
+  <g stroke="#d6d3d1" stroke-width="1.5" fill="none">
+    <path d="M300 188 L300 202"/>
+    <path d="M294 197 L300 203 L306 197"/>
+  </g>
+
+  <!-- ============ Step 2, weigh the two hypotheses (Beta densities) ============ -->
+  <text x="44" y="226" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#57534e">2   Weigh high quality against low quality</text>
+
+  <!-- baseline (score axis) -->
+  <line x1="90" y1="330" x2="510" y2="330" stroke="#d6d3d1" stroke-width="1"/>
+  <text x="90" y="345" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9" fill="#a8a29e">0</text>
+  <text x="510" y="345" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9" fill="#a8a29e">1</text>
+
+  <!-- low-quality density (fill + stroke), peaks left; label sits above the peak, clear of the stroke -->
+  <path d="M96 330 C140 330 150 258 185 258 C225 258 240 330 300 330 Z" fill="#e7e5e4" fill-opacity="0.7"/>
+  <path d="M96 330 C140 330 150 258 185 258 C225 258 240 330 300 330" fill="none" stroke="#a8a29e" stroke-width="2"/>
+  <text x="185" y="246" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="500" fill="#57534e">low quality</text>
+
+  <!-- high-quality density (fill + stroke), peaks right; label sits above the peak, clear of the stroke -->
+  <path d="M300 330 C360 330 378 252 420 252 C458 252 472 330 504 330 Z" fill="#1d1511" fill-opacity="0.12"/>
+  <path d="M300 330 C360 330 378 252 420 252 C458 252 472 330 504 330" fill="none" stroke="#1d1511" stroke-width="2.5"/>
+  <text x="418" y="240" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#1c1917">high quality</text>
+
+  <!-- observed score marker, at score 0.88 on the high-quality density -->
+  <line x1="460" y1="330" x2="460" y2="288" stroke="#57534e" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="460" cy="285" r="4" fill="#15803d" stroke="#fafaf9" stroke-width="2"/>
+  <text x="460" y="345" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9" fill="#57534e">0.88</text>
+
+  <text x="300" y="362" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#78716c">the density ratio at the score is the Bayes Factor</text>
+
+  <!-- flow connector -->
+  <g stroke="#d6d3d1" stroke-width="1.5" fill="none">
+    <path d="M300 370 L300 384"/>
+    <path d="M294 379 L300 385 L306 379"/>
+  </g>
+
+  <!-- =============== Step 3, read the evidence on the Jeffreys scale =============== -->
+  <text x="44" y="408" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#57534e">3   Read the evidence on the Jeffreys scale</text>
+
+  <!-- gauge zones -->
+  <g>
+    <rect x="90" y="426" width="91" height="26" fill="#f6d9d6"/>
+    <rect x="181" y="426" width="183" height="26" fill="#f4f3f2"/>
+    <rect x="364" y="426" width="146" height="26" fill="#dbe9de"/>
+    <rect x="90" y="426" width="420" height="26" fill="none" stroke="#d6d3d1" stroke-width="1"/>
+    <line x1="181" y1="426" x2="181" y2="452" stroke="#d6d3d1" stroke-width="1"/>
+    <line x1="364" y1="426" x2="364" y2="452" stroke="#d6d3d1" stroke-width="1"/>
+  </g>
+  <!-- zone labels -->
+  <text x="135" y="443" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#b91c1c" letter-spacing="0.04em">FAIL</text>
+  <text x="272" y="443" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#78716c" letter-spacing="0.04em">ESCALATE</text>
+  <text x="437" y="443" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#15803d" letter-spacing="0.04em">PASS</text>
+  <!-- tick labels (log scale: Bayes Factor) -->
+  <g font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9" fill="#a8a29e" text-anchor="middle">
+    <text x="181" y="466">0.1</text>
+    <text x="272" y="466">1</text>
+    <text x="364" y="466">10</text>
+    <text x="455" y="466">100</text>
+  </g>
+  <!-- pointer at Bayes Factor 42 (log position in the PASS zone) -->
+  <g>
+    <path d="M421 426 L414 412 L428 412 Z" fill="#15803d"/>
+    <text x="421" y="406" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#15803d">BF 42</text>
+  </g>
+
+  <!-- flow connector -->
+  <g stroke="#d6d3d1" stroke-width="1.5" fill="none">
+    <path d="M300 470 L300 484"/>
+    <path d="M294 479 L300 485 L306 479"/>
+  </g>
+
+  <!-- =============== Step 4, decide and seal =============== -->
+  <text x="44" y="508" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#57534e">4   Decide, then seal the decision</text>
+
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">
+    <!-- fail (not chosen) -->
+    <g transform="translate(100, 520)">
+      <rect x="0" y="0" width="120" height="38" rx="10" fill="#ffffff" stroke="#e7c4c0" stroke-width="1.5"/>
+      <text x="60" y="25" text-anchor="middle" fill="#c89a96">FAIL</text>
+    </g>
+    <!-- escalate (not chosen) -->
+    <g transform="translate(240, 520)">
+      <rect x="0" y="0" width="120" height="38" rx="10" fill="#ffffff" stroke="#d6d3d1" stroke-width="1.5"/>
+      <text x="60" y="25" text-anchor="middle" fill="#a8a29e">ESCALATE</text>
+    </g>
+    <!-- pass (chosen) -->
+    <g transform="translate(380, 520)">
+      <rect x="0" y="0" width="120" height="38" rx="10" fill="#15803d"/>
+      <text x="60" y="25" text-anchor="middle" fill="#ffffff">PASS</text>
+    </g>
+  </g>
+
+  <!-- audit seal note, centered under the decision row and dropped clear of the chips -->
+  <g transform="translate(188, 586)">
+    <rect x="0" y="-9" width="13" height="11" rx="2" fill="none" stroke="#57534e" stroke-width="1.4"/>
+    <path d="M3 -9 V-13 a3.5 3.5 0 0 1 7 0 V-9" fill="none" stroke="#57534e" stroke-width="1.4"/>
+    <text x="22" y="0" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#57534e">sealed in a tamper-evident audit chain</text>
+  </g>
+</svg>

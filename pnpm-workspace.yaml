@@ -1,0 +1,6 @@
+packages: []
+
+# pnpm 10 gates dependency build scripts by default. Allow none, so no transitive
+# postinstall (esbuild included) ever runs at install time. The Creator controls
+# dependencies manually via `ncu -u`.
+onlyBuiltDependencies: []
